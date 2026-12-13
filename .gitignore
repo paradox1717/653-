@@ -6,6 +6,7 @@ cloudflared.exe
 .chrome*/
 .abhome/
 shots/
+docs/
 .venv/
 venv/
 .DS_Store
