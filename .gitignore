@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+instance/
+*.log
+cloudflared.exe
+.chrome*/
+.abhome/
+shots/
+.venv/
+venv/
+.DS_Store

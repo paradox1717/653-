@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ site.description }}">
+  <meta name="theme-color" content="#0d1512">
+  <title>{{ site.title }} · {{ site.subtitle }}</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d1512'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='30' font-family='serif' fill='%23d3ab68'%3E653%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</head>
+<body class="is-loading">
+  <a class="skip-link" href="#prologue">跳到主要内容</a>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-num">653</div>
+      <div class="loader-track"><i></i></div>
+      <p>正在调取档案</p>
+    </div>
+  </div>
+
+  <header class="site-nav" id="siteNav">
+    <div class="nav-progress" id="navProgress"></div>
+    <a class="brand" href="#top" aria-label="回到首页">
+      <span class="brand-mark">653</span>
+      <span class="brand-text">连城山下<small>陕理工记忆档案</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="页面导航">
+      <a href="#prologue" data-nav-link="prologue">序章</a>
+      <a href="#timeline" data-nav-link="timeline">时间轴</a>
+      <a href="#journey" data-nav-link="journey">专列</a>
+      <a href="#archive" data-nav-link="archive">档案</a>
+      <a href="#choice" data-nav-link="choice">1969</a>
+      <a href="#quiz" data-nav-link="quiz">挑战</a>
+      <a href="#letters" data-nav-link="letters">来信</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn sound-btn" id="soundBtn" type="button" aria-pressed="false" title="开启/关闭山风环境声">
+        <svg class="icon" aria-hidden="true"><use href="#i-sound"></use></svg>
+        <span>山风</span>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-pressed="false" title="切换昼夜阅读模式">
+        <svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg>
+        <span>夜读</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" title="打开菜单">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-label="开篇">
+      <canvas id="starfield" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-mountains" id="heroMountains" aria-hidden="true">
+        <svg viewBox="0 0 1600 900" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="mFar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#263a30"/>
+              <stop offset="1" stop-color="#0d1512"/>
+            </linearGradient>
+            <linearGradient id="mMid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#182a22"/>
+              <stop offset="1" stop-color="#0a110e"/>
+            </linearGradient>
+            <linearGradient id="mNear" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0c1712"/>
+              <stop offset="1" stop-color="#070c09"/>
+            </linearGradient>
+          </defs>
+          <path class="ridge ridge-far" fill="url(#mFar)" d="M0,620 L120,575 L245,596 L370,515 L500,556 L620,470 L760,535 L900,462 L1040,530 L1190,470 L1320,545 L1460,500 L1600,548 L1600,900 L0,900 Z"/>
+          <path class="ridge ridge-mid" fill="url(#mMid)" d="M0,700 L150,650 L285,675 L430,592 L555,632 L690,548 L820,610 L960,545 L1105,610 L1245,558 L1390,630 L1510,592 L1600,628 L1600,900 L0,900 Z"/>
+          <path class="ridge ridge-near" fill="url(#mNear)" d="M0,778 L180,735 L330,756 L475,690 L610,728 L760,662 L900,716 L1050,672 L1215,736 L1370,700 L1510,742 L1600,718 L1600,900 L0,900 Z"/>
+        </svg>
+      </div>
+      <div class="hero-grid" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <p class="hero-eyebrow reveal-fast"><span></span>{{ site.eyebrow }}</p>
+        <h1 class="hero-heading" aria-label="653">
+          <span class="hero-653" data-text="653">653</span>
+        </h1>
+        <p class="hero-title">{{ site.hero_title }}</p>
+        <p class="hero-sub">{{ site.hero_sub }}</p>
+        <div class="hero-actions">
+          <button class="btn btn-seal" id="lightBtn" type="button">
+            <span class="btn-dot"></span><span class="light-label">点亮连城</span>
+          </button>
+          <a class="btn btn-ghost" href="#prologue">进入档案 <span>↓</span></a>
+        </div>
+        <p class="light-status" id="lightStatus" aria-live="polite">653 盏灯，等待被点亮</p>
+      </div>
+
+      <div class="hero-side" aria-hidden="true">
+        <span>{{ site.hero_period }}</span>
+        <i></i>
+      </div>
+      <a class="scroll-cue" href="#prologue" aria-label="向下浏览">
+        <span class="scroll-line"></span><em>向下</em>
+      </a>
+    </section>
+
+    <!-- ============ 01 序章 ============ -->
+    <section class="section section--paper" id="prologue" data-nav="prologue">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="sec-index"><span>01</span> / 序章</p>
+          <h2>两条河流，<em>一座大学</em></h2>
+          <p class="sec-lead">{{ site.intro }}</p>
+        </header>
+
+        <div class="roots reveal">
+          <article class="root-card">
+            <p class="root-year">1958</p>
+            <p class="root-tag">源流 · 汉中大学</p>
+            <h3>从汉中文庙出发</h3>
+            <p>1958年5月筹建汉中师范专科学校，同年11月改建为汉中大学，设中文、数学、生物农业三个专业。1978年恢复为汉中师范学院。</p>
+            <span class="root-line"></span>
+          </article>
+
+          <div class="root-join" aria-hidden="true">
+            <span class="join-year">2001</span>
+            <span class="join-seal">合</span>
+            <span class="join-text">在汉中相遇</span>
+          </div>
+
+          <article class="root-card root-card--653">
+            <p class="root-year">1965</p>
+            <p class="root-tag">源流 · 653</p>
+            <h3>从连城山下出发</h3>
+            <p>1965年3月，北京大学汉中分校建设计划任务书获批，工程代号“653工地”。1969年北大三系内迁，1978年师生返京，原址建立陕西工学院。</p>
+            <span class="root-line"></span>
+          </article>
+        </div>
+
+        <div class="stats reveal" aria-label="653数字档案">
+          {% for s in stats %}
+          <div class="stat">
+            <p class="stat-value"><span class="count" data-target="{{ s.value }}">{{ "{:,}".format(s.value) }}</span><em>{{ s.suffix }}</em></p>
+            <p class="stat-label">{{ s.label }}</p>
+            <p class="stat-note">{{ s.note }}</p>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="poll reveal" id="poll">
+          <div class="poll-copy">
+            <p class="tag">开放档案 · 没有标准答案</p>
+            <h3>{{ data.poll.question }}</h3>
+            <p>{{ data.poll.lead }}</p>
+          </div>
+          <div class="poll-body">
+            <div class="poll-options" id="pollOptions" role="group" aria-label="投票：653代号的来历">
+              {% for c in data.poll.choices %}
+              <button class="poll-option" type="button" data-choice="{{ c.id }}">
+                <span class="poll-label">{{ c.label }}</span>
+                <span class="poll-bar"><i></i></span>
+                <em class="poll-count">0</em>
+              </button>
+              {% endfor %}
+            </div>
+            <p class="poll-note">{{ data.poll.note }} <span id="pollTotal">已有 0 人留下判断</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 时间轴 ============ -->
+    <section class="section section--paper section--timeline" id="timeline" data-nav="timeline">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="sec-index"><span>02</span> / 时间轴</p>
+          <h2>一条山路的<em>十个坐标</em></h2>
+          <p class="sec-lead">从1958年的汉中大学，到1965年的653工地，再到2016年的陕西理工大学。点击年份，翻阅每一个转折。</p>
+        </header>
+
+        <div class="timeline-shell reveal">
+          <div class="tl-rail" id="tlRail" role="tablist" aria-label="校史时间轴" aria-orientation="vertical">
+            {% for item in timeline %}
+            <button class="tl-item{% if loop.index0 == 1 %} is-active{% endif %}"
+                    type="button" role="tab"
+                    id="tl-tab-{{ loop.index0 }}"
+                    aria-controls="tl-panel-{{ loop.index0 }}"
+                    aria-selected="{{ 'true' if loop.index0 == 1 else 'false' }}"
+                    tabindex="{{ '0' if loop.index0 == 1 else '-1' }}"
+                    data-index="{{ loop.index0 }}">
+              <span class="tl-dot" aria-hidden="true"></span>
+              <span class="tl-year">{{ item.year }}</span>
+              <span class="tl-meta"><b>{{ item.title }}</b><small>{{ item.era }}</small></span>
+            </button>
+            {% endfor %}
+          </div>
+
+          <div class="tl-stage">
+            {% for item in timeline %}
+            <article class="tl-panel{% if loop.index0 == 1 %} is-active{% endif %}"
+                     id="tl-panel-{{ loop.index0 }}"
+                     role="tabpanel"
+                     aria-labelledby="tl-tab-{{ loop.index0 }}"
+                     data-panel="{{ loop.index0 }}"
+                     {% if loop.index0 != 1 %}hidden{% endif %}>
+              <div class="tl-watermark" aria-hidden="true">{{ item.year }}</div>
+              <div class="tl-panel-head">
+                <span class="tl-icon"><svg class="icon" aria-hidden="true"><use href="#i-{{ item.icon }}"></use></svg></span>
+                <div>
+                  <p class="tl-kicker">{{ item.kicker }}</p>
+                  <h3>{{ item.title }}</h3>
+                </div>
+              </div>
+              <p class="tl-text">{{ item.text }}</p>
+              <ul class="tl-facts">
+                {% for fact in item.facts %}<li>{{ fact }}</li>{% endfor %}
+              </ul>
+              <p class="tl-aside">“{{ item.aside }}”</p>
+              <div class="tl-controls">
+                <button type="button" class="tl-step" data-step="-1" aria-label="上一份档案">← 上一份</button>
+                <span class="tl-count"><b>{{ "%02d"|format(loop.index0 + 1) }}</b> / {{ "%02d"|format(timeline|length) }}</span>
+                <button type="button" class="tl-step" data-step="1" aria-label="下一份档案">下一份 →</button>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 三线专列 ============ -->
+    <section class="section section--dark section--journey" id="journey" data-nav="journey">
+      <div class="wrap">
+        <header class="sec-head sec-head--light reveal">
+          <p class="sec-index"><span>03</span> / 三线专列</p>
+          <h2>一列向西的<em>火车</em></h2>
+          <p class="sec-lead">{{ data.journey.lead }}</p>
+        </header>
+
+        <div class="train-card reveal">
+          <div class="train-top">
+            <div class="train-counter"><strong>1,150</strong><span>名师生及家属 · 1969</span></div>
+            <p class="train-status" id="trainStatus">始发 · 北京</p>
+          </div>
+
+          <div class="track" id="track" aria-label="1969年专列路线示意">
+            <div class="track-line" aria-hidden="true"><i id="trackFill"></i></div>
+            <div class="train" id="train" aria-hidden="true" style="--ratio:0">
+              <span class="train-smoke"></span>
+              <svg viewBox="0 0 72 46" role="img">
+                <path d="M8 30h44l9-10h7v16H8z" fill="currentColor"/>
+                <rect x="14" y="13" width="25" height="14" rx="2" fill="currentColor"/>
+                <rect x="18" y="17" width="6" height="6" rx="1" fill="#0d1512" opacity=".55"/>
+                <rect x="27" y="17" width="6" height="6" rx="1" fill="#0d1512" opacity=".55"/>
+                <circle cx="19" cy="38" r="5" fill="currentColor"/><circle cx="45" cy="38" r="5" fill="currentColor"/>
+                <circle cx="19" cy="38" r="2" fill="#0d1512"/><circle cx="45" cy="38" r="2" fill="#0d1512"/>
+                <path d="M55 20l6-7h4l-3 7z" fill="currentColor"/>
+              </svg>
+            </div>
+            {% for st in data.journey.stations %}
+            <button class="station" type="button" data-station="{{ loop.index0 }}"
+                    style="--ratio:{{ st.pct / 100 }}"
+                    aria-label="查看{{ st.name }}站：{{ st.title }}">
+              <span class="station-dot" aria-hidden="true"></span>
+              <span class="station-name">{{ st.name }}</span>
+              <span class="station-date">{{ st.date }}</span>
+            </button>
+            {% endfor %}
+          </div>
+
+          <div class="journey-panel" id="journeyPanel">
+            <div class="journey-copy">
+              <p class="tag" id="stationKind">{{ data.journey.stations[0].kind }}</p>
+              <p class="journey-date" id="stationDate">{{ data.journey.stations[0].date }} · {{ data.journey.stations[0].name }}</p>
+              <h3 id="stationTitle">{{ data.journey.stations[0].title }}</h3>
+              <p id="stationBody">{{ data.journey.stations[0].body }}</p>
+            </div>
+            <div class="journey-actions">
+              <button class="btn btn-seal" id="departBtn" type="button">发车 <span>→</span></button>
+              <button class="btn btn-ghost" id="resetTrainBtn" type="button">回到起点</button>
+            </div>
+          </div>
+          <div class="arrival-stamp" id="arrivalStamp" aria-hidden="true">
+            <span>1969.10.26</span><strong>抵达<br>连城山</strong>
+          </div>
+          <p class="fineprint">{{ data.journey.note }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 档案柜 ============ -->
+    <section class="section section--paper" id="archive" data-nav="archive">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="sec-index"><span>04</span> / 档案柜</p>
+          <h2>六份档案，<em>六个切面</em></h2>
+          <p class="sec-lead">有些数字很大，有些数字只有一个信箱号。翻开它们，拼出653的轮廓。</p>
+        </header>
+
+        <div class="archive-meter reveal">
+          <span id="archiveCount">已翻阅 0 / {{ archives|length }}</span>
+          <span class="mini-bar" aria-hidden="true"><i id="archiveBar"></i></span>
+          <button type="button" class="text-btn" id="resetArchive">全部合上 ↺</button>
+        </div>
+
+        <div class="archive-grid">
+          {% for a in archives %}
+          <div class="archive-card reveal" data-archive="{{ loop.index0 }}" tabindex="0" role="button" aria-pressed="false" aria-label="翻阅档案 {{ a.code }}：{{ a.title }}">
+            <div class="archive-inner">
+              <div class="archive-face archive-front">
+                <span class="archive-tab">档案 {{ a.code }}</span>
+                <span class="archive-stamp" aria-hidden="true">{{ a.stamp }}</span>
+                <p class="archive-sub">{{ a.subtitle }}</p>
+                <h3>{{ a.title }}</h3>
+                <p class="archive-hint">点击翻阅 <span>↗</span></p>
+              </div>
+              <div class="archive-face archive-back">
+                <p class="archive-code">NO. 653 — {{ a.code }}</p>
+                <h3>{{ a.title }}</h3>
+                <p class="archive-body">{{ a.body }}</p>
+                <ul class="archive-tags">
+                  {% for t in a.tags %}<li>{{ t }}</li>{% endfor %}
+                </ul>
+                <p class="archive-close">合上档案 ↺</p>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="archive-complete" id="archiveComplete" hidden>
+          <span class="complete-seal">653</span>
+          <div>
+            <p class="tag">全部档案已翻阅</p>
+            <h3>你已拼出653的轮廓</h3>
+            <p>但真正的校史不在纸面上。它还在北校区的老楼里，在每年新生的第一堂课里。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 1969 的选择 ============ -->
+    <section class="section section--dark section--choice" id="choice" data-nav="choice">
+      <div class="wrap">
+        <header class="sec-head sec-head--light reveal">
+          <p class="sec-index"><span>05</span> / 情景互动</p>
+          <h2>如果，<em>回到1969</em></h2>
+          <p class="sec-lead">这不是一道有标准答案的题。你只需要替那个年代的一个人，做三个决定。</p>
+        </header>
+
+        <div class="choice-shell reveal">
+          <div class="scene-dots" id="sceneDots" aria-hidden="true">
+            <i class="is-on"></i><i></i><i></i>
+          </div>
+
+          <div class="choice-card" id="choiceCard">
+            <p class="scene-kicker" id="sceneKicker"></p>
+            <h3 id="sceneTitle"></h3>
+            <p class="scene-text" id="sceneText"></p>
+            <div class="choice-options" id="choiceOptions"></div>
+            <div class="choice-result" id="choiceResult" hidden>
+              <p class="result-tag" id="resultTag"></p>
+              <p class="result-reply" id="resultReply"></p>
+              <p class="result-item">行囊 + <b id="resultItem"></b></p>
+            </div>
+            <div class="choice-footer">
+              <span id="sceneCounter">场景 1 / 3</span>
+              <button class="btn btn-seal" id="nextScene" type="button" hidden>继续 →</button>
+            </div>
+          </div>
+
+          <div class="choice-end" id="choiceEnd" hidden>
+            <p class="tag">你的1969行囊</p>
+            <h3>没有标准答案，只有选择之后的路</h3>
+            <ul class="bag-list" id="bagList"></ul>
+            <p class="choice-end-text">653不是一道选择题，而是一代人用青春写下的填空题。</p>
+            <div class="choice-end-actions">
+              <button class="btn btn-seal" id="restartScene" type="button">重新走一遍</button>
+              <button class="btn btn-ghost" type="button" data-ticket="choice">领取纪念票</button>
+            </div>
+          </div>
+        </div>
+        <p class="fineprint fineprint--center">情景中的人物与对白为基于史料的文学化还原，不是史料原文。</p>
+      </div>
+    </section>
+
+    <!-- ============ 06 校史挑战 ============ -->
+    <section class="section section--paper" id="quiz" data-nav="quiz">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="sec-index"><span>06</span> / 校史挑战</p>
+          <h2>八道题，<em>走进653</em></h2>
+          <p class="sec-lead">刚才翻过的档案，还记得多少？答完八题，领取你的“守档人”印章。</p>
+        </header>
+
+        <div class="quiz-card reveal">
+          <div class="quiz-top">
+            <span id="quizProgressText">第 1 / 8 题</span>
+            <span class="quiz-bar" aria-hidden="true"><i id="quizBar"></i></span>
+            <span id="quizScore">答对 0</span>
+          </div>
+
+          <div id="quizBody">
+            <p class="quiz-q" id="quizQuestion"></p>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="quiz-feedback" id="quizFeedback" hidden>
+              <p class="quiz-verdict" id="quizVerdict"></p>
+              <p class="quiz-why" id="quizWhy"></p>
+              <button class="btn btn-seal" id="quizNext" type="button">下一题 →</button>
+            </div>
+          </div>
+
+          <div class="quiz-result" id="quizResult" hidden>
+            <div class="result-ring" id="resultRing">
+              <span><b id="resultScore">0</b><em>/ 8</em></span>
+            </div>
+            <p class="tag">挑战完成</p>
+            <h3 id="resultTitle"></h3>
+            <p id="resultText"></p>
+            <div class="quiz-result-actions">
+              <button class="btn btn-seal" id="restartQuiz" type="button">再答一次</button>
+              <button class="btn btn-ghost" type="button" data-ticket="quiz">领取纪念票</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 07 精神印章 ============ -->
+    <section class="section section--dark section--spirit" id="spirit" data-nav="spirit">
+      <div class="wrap">
+        <header class="sec-head sec-head--light reveal">
+          <p class="sec-index"><span>07</span> / 精神印章</p>
+          <h2>把653，<em>读成四句话</em></h2>
+          <p class="sec-lead">校史没有把“653精神”写成一个固定的口号。我们试着用四枚印章，读它留下的四种力量。</p>
+        </header>
+
+        <div class="spirit-layout reveal">
+          <div class="seal-grid" id="sealGrid">
+            {% for s in spirit %}
+            <button class="seal" type="button" data-spirit="{{ loop.index0 }}" aria-pressed="false">
+              <span class="seal-char">{{ s.char }}</span>
+              <span class="seal-name">{{ s.title }}</span>
+            </button>
+            {% endfor %}
+          </div>
+          <div class="spirit-panel">
+            <p class="spirit-note" id="spiritNote">点开一枚印章，读一段653</p>
+            <h3 id="spiritTitle">四种力量，一条山路</h3>
+            <p id="spiritBody">它们不是写在墙上的标语，而是从1965年到今天，一代代陕理工人做出来的选择。</p>
+            <p class="spirit-progress"><b id="spiritCount">0</b> / 4 已点亮</p>
+            <p class="spirit-done" id="spiritDone" hidden>四枚印章已集齐。<span>653，仍在路上。</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 08 来信 ============ -->
+    <section class="section section--paper section--letters" id="letters" data-nav="letters">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="sec-index"><span>08</span> / 写给653</p>
+          <h2>寄往<em>62号信箱</em></h2>
+          <p class="sec-lead">如果你也能往连城山下寄一封信，你会写什么？留下你的话，它会和别人的信一起，贴在这面墙上。</p>
+        </header>
+
+        <div class="letters-layout reveal">
+          <form class="letter-form" id="letterForm" novalidate>
+            <p class="form-title">寄往 62号信箱</p>
+            <label class="field">
+              <span>署名</span>
+              <input id="letterName" name="name" type="text" maxlength="16" placeholder="你的名字 / 匿名" autocomplete="nickname">
+            </label>
+
+            <fieldset class="stamp-field">
+              <legend>选一枚邮戳</legend>
+              <div class="stamp-choices">
+                {% for key, label in data.stamps.items() %}
+                <label class="stamp-choice">
+                  <input type="radio" name="stamp" value="{{ key }}" {% if loop.first %}checked{% endif %}>
+                  <span class="stamp-chip"><b>{{ key }}</b><small>{{ label }}</small></span>
+                </label>
+                {% endfor %}
+              </div>
+            </fieldset>
+
+            <label class="field">
+              <span>留言</span>
+              <textarea id="letterContent" name="content" rows="5" maxlength="160" placeholder="写给你从未见过的那群人，或写给今天的自己……" required></textarea>
+            </label>
+            <div class="form-row">
+              <span id="letterCount">0 / 160</span>
+              <button class="btn btn-seal" type="submit" id="letterSubmit">寄出这封信</button>
+            </div>
+            <p class="form-error" id="letterError" role="alert"></p>
+          </form>
+
+          <div class="letter-wall-wrap">
+            <div class="letter-wall" id="letterWall" aria-live="polite">
+              <p class="wall-loading">正在打开信箱……</p>
+            </div>
+            <p class="wall-note">留言保存在本机 SQLite 数据库中；点一盏灯，代表你读到了这封信。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer" id="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-mark">
+          <span class="footer-653">653</span>
+          <p>连城山下，灯火未熄。</p>
+        </div>
+        <div class="footer-actions">
+          <button class="btn btn-ghost" type="button" data-ticket="footer">领取纪念票</button>
+          <button class="btn btn-ghost" type="button" id="secretBtn">打开隐藏档案</button>
+        </div>
+      </div>
+
+      <div class="footer-grid">
+        <div>
+          <p class="footer-label">关于这页</p>
+          <p class="footer-text">{{ footnote }}</p>
+          <p class="footer-hint">小彩蛋：在键盘上依次敲下 <kbd>6</kbd><kbd>5</kbd><kbd>3</kbd>。</p>
+        </div>
+        <div>
+          <p class="footer-label">资料来源</p>
+          <ul class="source-list">
+            {% for s in sources %}
+            <li><a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.label }} <span>↗</span></a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div>
+          <p class="footer-label">技术说明</p>
+          <p class="footer-text">Python · Flask · SQLite · 原生 HTML / CSS / JavaScript。无外部字体与图片依赖，离线可运行。</p>
+          <p class="footer-text">页面为校史主题交互演示，非陕西理工大学官方页面。</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 连城山下 · 653 记忆档案</span>
+        <span>MADE FOR THE STORY OF SNUT</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ 纪念票 DIALOG ============ -->
+  <dialog class="modal" id="ticketDialog" aria-labelledby="ticketTitle">
+    <div class="modal-head">
+      <p class="tag">纪念票 · SOUVENIR</p>
+      <button class="modal-close" type="button" data-close aria-label="关闭">×</button>
+    </div>
+    <h2 id="ticketTitle">带走一张653</h2>
+    <p class="modal-lead">输入署名，生成一张属于你的“连城山下·653”纪念票。图片保存在本地浏览器中。</p>
+    <label class="field field--tight">
+      <span>署名</span>
+      <input id="ticketName" type="text" maxlength="12" placeholder="写下你的名字">
+    </label>
+    <div class="ticket-preview">
+      <canvas id="ticketCanvas" width="1200" height="640" aria-label="653纪念票预览"></canvas>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-seal" type="button" id="makeTicket">生成纪念票</button>
+      <a class="btn btn-ghost is-disabled" id="downloadTicket" download="连城山下653纪念票.png" href="#" aria-disabled="true">保存图片</a>
+    </div>
+  </dialog>
+
+  <!-- ============ 隐藏档案 DIALOG ============ -->
+  <dialog class="modal modal--secret" id="secretDialog" aria-labelledby="secretTitle">
+    <div class="modal-head">
+      <p class="tag">隐藏档案 · 00</p>
+      <button class="modal-close" type="button" data-close aria-label="关闭">×</button>
+    </div>
+    <h2 id="secretTitle">星空里的名字</h2>
+    <p class="modal-lead">在653工作、学习过的师生中，走出了10位两院院士。他们的名字，像连城山夜空里的星。</p>
+    <div class="star-map" aria-label="653走出的十位两院院士">
+      <span class="star-name" style="--x:12%;--y:22%">胡济民</span>
+      <span class="star-name" style="--x:39%;--y:12%">陈佳洱</span>
+      <span class="star-name" style="--x:69%;--y:20%">刘元方</span>
+      <span class="star-name" style="--x:84%;--y:39%">唐孝炎</span>
+      <span class="star-name" style="--x:22%;--y:48%">黎乐民</span>
+      <span class="star-name" style="--x:52%;--y:40%">吴全德</span>
+      <span class="star-name" style="--x:75%;--y:57%">黄琳</span>
+      <span class="star-name" style="--x:16%;--y:72%">秦国刚</span>
+      <span class="star-name" style="--x:45%;--y:70%">刘韵洁</span>
+      <span class="star-name" style="--x:67%;--y:84%">陈和生</span>
+    </div>
+    <p class="secret-foot">还有周培源、陈佳洱、马石江、王义遒、林钧敬5人担任过北京大学校长、副校长。<br>名字按公开资料整理，排名不分先后。</p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- SVG sprite -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-mountain" viewBox="0 0 24 24"><path d="M3 19L9 7l3 5 2-3 7 10H3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M7.5 11.5L9 9" stroke="currentColor" stroke-width="1.2"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c3-1 5.5-.4 8 1.2 2.5-1.6 5-2.2 8-1.2v13c-3-1-5.5-.4-8 1.2-2.5-1.6-5-2.2-8-1.2v-13z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 6.7v13" stroke="currentColor" stroke-width="1.2"/></symbol>
+      <symbol id="i-blueprint" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4 10h16M10 4v16M14 10v10M10 14h10" stroke="currentColor" stroke-width="1.1"/></symbol>
+      <symbol id="i-train" viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 10h12M9 7h6" stroke="currentColor" stroke-width="1.2"/><circle cx="9.5" cy="14" r="1.2" fill="currentColor"/><circle cx="14.5" cy="14" r="1.2" fill="currentColor"/><path d="M8 20l2-3M16 20l-2-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+      <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 001.8 3h10.4a2 2 0 001.8-3l-5-9V3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M7.8 15h8.4" stroke="currentColor" stroke-width="1.2"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11.5 11.5L20 20M16 16l2.5-2.5M18.5 18.5L21 16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+      <symbol id="i-merge" viewBox="0 0 24 24"><path d="M5 4v4c0 3 3 4 7 4s7 1 7 4v4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M19 4v4c0 3-3 4-7 4S5 13 5 16v4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.4 5.2 5.6.6-4.2 3.9 1.2 5.6-5-2.9-5 2.9 1.2-5.6L4 9.3l5.6-.6L12 3.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+      <symbol id="i-seal" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 9V6a4 4 0 018 0v3M9 14h6M9 17h6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 10v4h3l4 4V6L7 10H4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M15 9.5a4 4 0 010 5M17.5 7a8 8 0 010 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.2A8.5 8.5 0 019.8 5a8.5 8.5 0 1010.2 10.2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4-3 5-3 9a3 3 0 006 0c0-2-1-3-1-3 3 2 4 4 4 6a6 6 0 11-12 0c0-5 4-8 6-12z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <script id="app-data" type="application/json">{{ data|tojson }}</script>
+</body>
+</html>
